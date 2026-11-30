@@ -1,11 +1,10 @@
-import { getFormData } from "../core/projectStore.js";
 import { BASE_PATH, loadImage } from "./pdfUtils.js";
 
 export async function generateGeneralCoverPdf(pdf) {
-    const data = getFormData("Equipo");
-    if (!data) {
-        alert("Guarda primero el formulario");
-        return;
+    const projectData = window.PROJECT_STATE.data.formularios["Equipo"];
+    if (!projectData) {
+        alert("No se han agregado datos del proyecto.");
+        return false;
     }
 
     /* =====================
@@ -19,10 +18,10 @@ export async function generateGeneralCoverPdf(pdf) {
     /* =====================
        UTILIDADES
     ====================== */
-    const drawCentered = (text, y, size = 14, bold = false) => {
+    const centeredText = (text, y, size = 14, bold = false) => {
         pdf.setFont("times", bold ? "bold" : "normal");
         pdf.setFontSize(size);
-        pdf.text(text, CENTER_X, y, { align: "center" });
+        pdf.text(text, CENTER_X, y, {align: "center"});
     };
 
     /* =====================
@@ -30,11 +29,7 @@ export async function generateGeneralCoverPdf(pdf) {
     ====================== */
     const escudoFI = await loadImage(`${BASE_PATH}/img/escudoFI.png`);
     const escudoUNAM = await loadImage(`${BASE_PATH}/img/escudoUNAM.png`);
-
-
     const escudoW = 22;
-    const fi = pdf.getImageProperties(escudoFI);
-    const unam = pdf.getImageProperties(escudoUNAM);
 
     if (escudoFI) {
         const fi = pdf.getImageProperties(escudoFI);
@@ -63,68 +58,53 @@ export async function generateGeneralCoverPdf(pdf) {
     /* =====================
        ENCABEZADO INSTITUCIONAL
     ====================== */
-    drawCentered(
-        "UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO",
-        50,
-        16,
-        true
-    );
-    drawCentered("FACULTAD DE INGENIERÍA", 60, 16, true);
-    drawCentered("INGENIERÍA DE DISEÑO", 70, 14, true);
+    centeredText("UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO", 50, 16, true);
+    centeredText("FACULTAD DE INGENIERÍA", 58, 16, true);
+    centeredText("INGENIERÍA DE DISEÑO", 66, 14, true);
 
     /* =====================
        TÍTULO DEL PROYECTO
     ====================== */
-    const titleY = 95;
-    const titlePaddingBottom = 8;
+    const titleY = 90;
+    const titlePaddingBottom = 10;
 
-    pdf.setFont("times", "bold");
-    pdf.setFontSize(20);
-
-    const projectTitle = (data.projectName || "").toUpperCase();
+    const projectTitle = (projectData.projectName || "").toUpperCase();
     const titleMaxWidth = PAGE_WIDTH - (MARGIN * 2);
     const titleLines = pdf.splitTextToSize(projectTitle, titleMaxWidth);
 
-    pdf.text(
-        titleLines,
-        CENTER_X,
-        titleY,
-        { align: "center" }
-    );
+    centeredText(titleLines, titleY, 20, true);
 
     /* =====================
        INTEGRANTES DEL EQUIPO
     ===================== */
     const titleDimensions = pdf.getTextDimensions(titleLines);
     const titleHeight = titleDimensions.h;
-    const gap = 12;
+    const gap = 20;
 
-    let baseY = titleY + titleHeight + titlePaddingBottom;
+    let teamY = titleY + titleHeight + titlePaddingBottom;
     
-    drawCentered("INTEGRANTES DEL EQUIPO", baseY, 14, true);
-    baseY += gap;
+    centeredText(`INTEGRANTES DEL EQUIPO ${projectData.teamNumber}`, teamY, 14, true);
+    teamY += titlePaddingBottom;
 
-    pdf.setFont("times", "normal");
-    pdf.setFontSize(13);
-
-    const members = (data.teamMembers || "")
-        .split(";")
+    const members = (projectData.teamMembers || "")
+        .split(/[;,\r\n]+/)
         .map(m => m.trim())
         .filter(Boolean)
         .slice(0, 7)
         .sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
 
-    members.forEach(member => {
-        pdf.text(member, CENTER_X, baseY, { align: "center" });
-        baseY += 8;
-    });
+    const teamHeight = members.length*6;
+    centeredText(members.join("\n"), teamY);
+    teamY += teamHeight;
 
     /* =====================
        DATOS ACADÉMICOS
     ====================== */
-    drawCentered(`Profesor(a): ${data.teacher || ""}`, baseY + gap);
-    drawCentered(`Grupo: ${data.group || ""}`, baseY + gap * 2);
-    drawCentered(`Semestre: ${data.semester || ""}`, baseY + gap * 3);
+    
+    let academicY = teamY + titlePaddingBottom;
+    centeredText(`Profesor(a): ${projectData.teacher || ""}`, academicY += titlePaddingBottom);
+    centeredText(`Grupo: ${projectData.group || ""}`, academicY += titlePaddingBottom);
+    centeredText(`Semestre: ${projectData.semester || ""}`, academicY += titlePaddingBottom);
 
     /* =====================
        FECHA (SIEMPRE AL FINAL)
@@ -135,14 +115,6 @@ export async function generateGeneralCoverPdf(pdf) {
         year: "numeric"
     });
 
-    drawCentered(
-        `Ciudad Universitaria, ${formattedDate}`,
-        PAGE_HEIGHT - 25,
-        12
-    );
+    centeredText(`Ciudad Universitaria, ${formattedDate}`, PAGE_HEIGHT - MARGIN, 12, false);
+    return true;
 }
-
-
-
-
-

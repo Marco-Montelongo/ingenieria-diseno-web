@@ -7,7 +7,7 @@ export const form2_4 = {
             key: "identifiedSubfunctions",
             label: "Subfunciones del sistema",
             type: "text",
-            max: 900,
+            max: 900*3,
             rows: 6,
             help: "Identifica y describe las subfunciones principales que componen el sistema técnico. Redacta un párrafo."
         },
@@ -15,7 +15,7 @@ export const form2_4 = {
             key: "solutionAlternatives",
             label: "Alternativas por subfunción",
             type: "text",
-            max: 900,
+            max: 900*3,
             rows: 6,
             help: "Enumera y describe las alternativas de solución disponibles para cada subfunción del sistema. Redacta un párrafo."
         },
@@ -23,7 +23,7 @@ export const form2_4 = {
             key: "compatibilityAnalysis",
             label: "Compatibilidad entre alternativas",
             type: "text",
-            max: 900,
+            max: 900*3,
             rows: 6,
             help: "Examina qué alternativas son compatibles entre sí y pueden integrarse funcionalmente dentro del sistema. Redacta un párrafo."
         },
@@ -31,31 +31,37 @@ export const form2_4 = {
             key: "integratedConcepts",
             label: "Generación de conceptos integrales",
             type: "text",
-            max: 900,
+            max: 900*3,
             rows: 6,
             help: "Explora y formula nuevos conceptos integrales que resulten de la combinación de diferentes alternativas de solución. Redacta un párrafo."
-        },
-        {
-            key: "conceptEvaluation",
-            label: "Evaluación de combinaciones",
-            type: "text",
-            max: 900,
-            rows: 6,
-            help: "Evalúa las combinaciones posibles considerando criterios como costo, materiales, complejidad, mantenimiento e impacto ambiental. Redacta un párrafo."
-        },
-        {
-            key: "bestCombinations",
-            label: "Selección de combinaciones viables",
-            type: "text",
-            max: 900,
-            rows: 6,
-            help: "Determina qué combinaciones ofrecen un mejor desempeño técnico y mayor facilidad de uso. Redacta un párrafo."
         },
         {
             key: "morphologicalMatrix",
             label: "Matriz morfológica y bocetos conceptuales",
             type: "image",
             help: "Sube la matriz morfológica junto con al menos tres bocetos o esquemas conceptuales que representen las configuraciones seleccionadas."
+        },
+        {
+            key: "conceptEvaluation",
+            label: "Evaluación de combinaciones",
+            type: "text",
+            max: 900*3,
+            rows: 6,
+            help: "Evalúa las combinaciones posibles considerando criterios como costo, materiales, complejidad, mantenimiento e impacto ambiental. Redacta un párrafo."
+        },
+        {
+            key: "filteringMatrix",
+            label: "Matriz de fitrado",
+            type: "image",
+            help: "Sube la matriz de filtrado."
+        },
+        {
+            key: "bestCombinations",
+            label: "Selección de combinaciones viables",
+            type: "text",
+            max: 900*3,
+            rows: 6,
+            help: "Determina qué combinaciones ofrecen un mejor desempeño técnico y mayor facilidad de uso. Redacta un párrafo."
         }
     ]
 };

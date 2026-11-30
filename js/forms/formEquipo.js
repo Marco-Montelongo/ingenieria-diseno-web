@@ -4,14 +4,6 @@ export const formEquipo = {
     intro: "Completa la información general del equipo de trabajo y del proyecto conforme a los criterios indicados.",
     fields: [
         {
-            key: "teamNumber",
-            label: "Número de equipo",
-            type: "text",
-            max: 2,
-            rows: 1,
-            help: "Especifica el número asignado al equipo de trabajo (por ejemplo: 05)."
-        },
-        {
             key: "projectName",
             label: "Nombre del proyecto",
             type: "text",
@@ -26,6 +18,14 @@ export const formEquipo = {
             max: 600,
             rows: 8,
             help: "Registra los nombres completos de los integrantes del equipo iniciando por apellidos, en orden alfabético, separados por punto y coma (;)."
+        },
+        {
+            key: "teamNumber",
+            label: "Número de equipo",
+            type: "text",
+            max: 2,
+            rows: 1,
+            help: "Especifica el número asignado al equipo de trabajo (por ejemplo: 05)."
         },
         {
             key: "teacher",

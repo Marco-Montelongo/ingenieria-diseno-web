@@ -18,7 +18,6 @@
  */
 
 import { renderField } from "./renderField.js";
-import { getFormData } from "./projectStore.js";
 import { bindFormActions } from "./formActions.js";
 import { initTextCounters } from "./initTextCounters.js";
 
@@ -39,6 +38,10 @@ export function renderForm(containerId, formDef) {
 
     if (!container) return;
 
+    if (!window.PROJECT_STATE.data.formularios[formDef.id]) {
+        window.PROJECT_STATE.data.formularios[formDef.id] = {};
+    }
+
     container.innerHTML = `
         <h2>${formDef.title}</h2>
         <p>${formDef.intro}</p>
@@ -47,74 +50,38 @@ export function renderForm(containerId, formDef) {
             ${formDef.fields
             .map(field => renderField(field, formDef.id))
             .join("")}
-
-            <div class="form-actions">
-            <button type="button" data-action="save">
-                💾 Guardar formulario
-            </button>
-
-            <button type="button" data-action="pdf">
-                📄 Generar PDF
-            </button>
-        </div>
         </form>
     `;
 
+    container.scrollTop = 0; 
     initTextCounters(container);
     bindFormActions(formDef);
 
-    function filesToBase64(files) {
-        return Promise.all(
-            Array.from(files).map(file => new Promise(resolve => {
-                const reader = new FileReader();
-                reader.onload = (e) => resolve(e.target.result);
-                reader.readAsDataURL(file);
-            }))
-        );
-    }
-
-    document.addEventListener("change", async (e) => {
-        const input = e.target;
-        if (!input.classList.contains("image-input")) return;
-
-        const key = input.dataset.key;
-        const files = input.files;
-        if (!files.length) return;
-
-        // Convertir todos los archivos a Base64
-        const base64Images = await Promise.all(
-            Array.from(files).map(file => new Promise(resolve => {
-                const reader = new FileReader();
-                reader.onload = (ev) => resolve(ev.target.result);
-                reader.readAsDataURL(file);
-            }))
-        );
-
-        // Mostrar previews
-        const previewsContainer = input.closest(".image-field").querySelector(".previews");
-        previewsContainer.innerHTML = "";
-        base64Images.forEach(src => {
-            const img = document.createElement("img");
-            img.src = src;
-            img.className = "preview";
-            previewsContainer.appendChild(img);
-        });
-
-        // Guardar en PROJECT_STATE de forma consistente
-        const formEl = input.closest("form");
-        if (!formEl) return;
-
-        const formId = formEl.dataset.formId;
-        if (!formId) return;
-
-        // Asegurarse de mantener el objeto existente
-        const previous = window.PROJECT_STATE.formularios[formId] || {};
-        window.PROJECT_STATE.formularios[formId] = {
-            ...previous,
-            [key]: base64Images // Siempre un array, incluso si es una sola imagen
-        };
-    });
-
+    const formEl = container.querySelector("form");
+    loadPDFPreviews(formEl, formDef.id);
 }
 
+async function loadPDFPreviews(formEl, formId) {
+    if (!formEl || !formId) return;
 
+    const formData = window.PROJECT_STATE?.data?.formularios?.[formId] || {};
+
+    const iframes = formEl.querySelectorAll("iframe.preview-pdf");
+
+    for (const iframe of iframes) {
+        const key = iframe.dataset.pdfKey;
+        const index = Number(iframe.dataset.pdfIndex || 0);
+        const value = formData[key];
+        const base64 = Array.isArray(value) ? value[index] : value;
+
+        if (!base64) continue;
+
+        const dataUrl = base64.startsWith("data:")
+            ? base64
+            : `data:application/pdf;base64,${base64}`;
+
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        iframe.src = URL.createObjectURL(blob);
+    }
+}

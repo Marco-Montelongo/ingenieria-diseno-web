@@ -7,7 +7,7 @@ export const form2_1 = {
             key: "mainFunction",
             label: "Función principal del sistema",
             type: "text",
-            max: 800,
+            max: 800*3,
             rows: 5,
             help: "Identifica y describe la función principal que cumple el objeto o sistema técnico. Explica qué problema resuelve o qué necesidad atiende. Redacta un solo párrafo."
         },
@@ -15,7 +15,7 @@ export const form2_1 = {
             key: "systemInputs",
             label: "Entradas del sistema",
             type: "text",
-            max: 600,
+            max: 600*3,
             rows: 4,
             help: "Reconoce y enumera los elementos o recursos que ingresan al sistema, como energía, materia e información. Presenta la información en forma de lista."
         },
@@ -23,7 +23,7 @@ export const form2_1 = {
             key: "internalProcesses",
             label: "Procesos y transformaciones internas",
             type: "text",
-            max: 800,
+            max: 800*3,
             rows: 5,
             help: "Explica las transformaciones que ocurren dentro del sistema para cumplir su función. Describe los procesos de manera general, sin detallar componentes internos. Redacta un párrafo."
         },
@@ -31,7 +31,7 @@ export const form2_1 = {
             key: "systemOutputs",
             label: "Salidas o resultados del sistema",
             type: "text",
-            max: 800,
+            max: 800*3,
             rows: 5,
             help: "Describe los resultados, productos o efectos que genera el sistema al finalizar el proceso. Redacta un párrafo."
         },
@@ -39,7 +39,7 @@ export const form2_1 = {
             key: "systemLimits",
             label: "Límites del sistema",
             type: "text",
-            max: 800,
+            max: 800*3,
             rows: 5,
             help: "Delimita los límites físicos o funcionales que separan el sistema de su entorno. Explica qué elementos forman parte del sistema y cuáles no. Redacta un párrafo."
         },
@@ -47,7 +47,7 @@ export const form2_1 = {
             key: "systemContext",
             label: "Interacción con el entorno",
             type: "text",
-            max: 800,
+            max: 800*3,
             rows: 5,
             help: "Analiza las interacciones entre el sistema y su contexto, considerando al usuario, el ambiente u otros sistemas con los que se relaciona. Redacta un párrafo."
         },
@@ -55,7 +55,7 @@ export const form2_1 = {
             key: "blackBoxExplanation",
             label: "Explicación del diagrama de caja negra",
             type: "text",
-            max: 900,
+            max: 900*3,
             rows: 6,
             help: "Explica de manera general el funcionamiento del sistema representado en el diagrama de caja negra, describiendo la relación entre entradas, procesos, salidas y entorno. Incluye un breve texto que explique cómo el sistema responde a la necesidad identificada en la fase anterior."
         },

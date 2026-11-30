@@ -1,7 +1,8 @@
+import { loadForm } from "../router/formRouter.js";
 
 export function exportProjectToJson() {
     try {
-        const projectState = window.PROJECT_STATE;
+        const projectState = window.PROJECT_STATE.data;
 
         if (!projectState || typeof projectState !== "object") {
             alert("No hay información del proyecto disponible para exportar.");
@@ -18,7 +19,7 @@ export function exportProjectToJson() {
 
         const anchor = document.createElement("a");
         anchor.href = downloadUrl;
-        anchor.download = "Proyecto_general.json";
+        anchor.download = `Informe ${window.PROJECT_STATE.jsonName}.json`;
 
         document.body.appendChild(anchor);
         anchor.click();
@@ -55,6 +56,10 @@ export async function importProjectFromJson() {
             }
 
             window.PROJECT_STATE.formularios = {};
+            
+            window.PROJECT_STATE.data = parsedData;
+            const infoLabel = document.getElementById("autosave-label")
+            infoLabel.textContent = `Guadado por última vez: ${window.PROJECT_STATE.data.lastSaved?? "Sin información"}`;
 
             // 🔹 Rehidratación controlada
             Object.entries(parsedData.formularios).forEach(
@@ -70,7 +75,7 @@ export async function importProjectFromJson() {
                 })
             );
 
-            alert("Proyecto cargado correctamente.");
+            loadForm("equipo");
 
         } catch (error) {
             console.error("Error al importar el archivo JSON:", error);

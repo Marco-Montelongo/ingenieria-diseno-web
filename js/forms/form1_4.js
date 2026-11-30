@@ -7,7 +7,7 @@ export const form1_4 = {
             key: "designFunctions",
             label: "Funciones del diseño",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Identifica y describe las funciones que el diseño debe cumplir para resolver el problema planteado. Redacta un solo párrafo."
         },
@@ -15,7 +15,7 @@ export const form1_4 = {
             key: "dimensionsAndCapacity",
             label: "Dimensiones, capacidades y alcances",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Determina las dimensiones, capacidades o alcances necesarios para el correcto funcionamiento del producto o sistema. Redacta un solo párrafo."
         },
@@ -23,7 +23,7 @@ export const form1_4 = {
             key: "materialsAndMechanisms",
             label: "Materiales y mecanismos",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Selecciona y explica los materiales y mecanismos más adecuados según el contexto y las condiciones de uso. Redacta un solo párrafo."
         },
@@ -31,7 +31,7 @@ export const form1_4 = {
             key: "safetyErgonomicsMaintenance",
             label: "Seguridad, ergonomía y mantenimiento",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Reconoce y especifica las condiciones de seguridad, ergonomía y mantenimiento que deben considerarse en el diseño. Redacta un solo párrafo."
         },
@@ -39,7 +39,7 @@ export const form1_4 = {
             key: "aestheticCriteria",
             label: "Criterios estéticos e integración con el entorno",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Define los criterios estéticos y de integración con el entorno que orientarán el desarrollo del proyecto. Redacta un solo párrafo."
         },
@@ -47,7 +47,7 @@ export const form1_4 = {
             key: "sustainabilityRequirements",
             label: "Requerimientos ambientales y de sostenibilidad",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Identifica y detalla los requerimientos ambientales o de sostenibilidad que debe cumplir el diseño. Redacta un solo párrafo."
         },
@@ -55,7 +55,7 @@ export const form1_4 = {
             key: "projectConstraints",
             label: "Limitaciones del proyecto",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Analiza y describe las limitaciones económicas, técnicas o estructurales que condicionan el desarrollo del proyecto. Redacta un solo párrafo."
         },
@@ -63,7 +63,7 @@ export const form1_4 = {
             key: "finalSpecifications",
             label: "Lista de especificaciones y requerimientos",
             type: "text",
-            max: 2000,
+            max: 2000*3,
             rows: 8,
             help: "Elabora la lista final de especificaciones y requerimientos del producto, organizándola de forma clara y estructurada, ya sea como tabla o listado."
         }

@@ -7,7 +7,7 @@ export const form3_4 = {
             key: "commercialElements",
             label: "Componentes comerciales identificados",
             type: "text",
-            max: 800,
+            max: 800*6,
             rows: 6,
             help: "Identifica los elementos del diseño que pueden resolverse con componentes comerciales."
         },
@@ -15,23 +15,23 @@ export const form3_4 = {
             key: "componentEvaluation",
             label: "Evaluación de opciones comerciales",
             type: "text",
-            max: 800,
+            max: 800*8,
             rows: 6,
             help: "Evalúa alternativas considerando desempeño, durabilidad, mantenimiento y disponibilidad."
+        },
+        {
+            key: "commercialTable",
+            label: "Tabla comparativa de componentes",
+            type: "pdf",
+            help: "Sube una tabla comparativa en PDF con las especificaciones, dimensiones y costos de los elementos más relevantes para el diseño."
         },
         {
             key: "finalComponentSelection",
             label: "Selección final y justificación",
             type: "text",
-            max: 800,
+            max: 800*6,
             rows: 6,
             help: "Justifica los componentes seleccionados documentando referencias técnicas."
-        },
-        {
-            key: "commercialTable",
-            label: "Tabla comparativa de componentes",
-            type: "image",
-            help: "Sube la tabla comparativa con especificaciones, dimensiones y costos."
         }
     ]
 };

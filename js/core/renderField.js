@@ -19,6 +19,7 @@
 import { getFormField } from "./projectStore.js";
 import { TextField } from "../components/TextField.js";
 import { ImageField } from "../components/ImageField.js";
+import { pdfField } from "../components/pdfField.js";
 
 /**
  * Renderiza un campo del formulario según su tipo.
@@ -38,6 +39,8 @@ export function renderField(field, formId) {
             return TextField(field, value);
         case "image":
             return ImageField(field, value);
+        case "pdf":
+            return pdfField(field, value);
         default:
             console.warn("Tipo de campo no soportado:", field.type);
             return "";

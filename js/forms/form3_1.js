@@ -7,7 +7,7 @@ export const form3_1 = {
             key: "modulesAndComponents",
             label: "Identificación de módulos y componentes",
             type: "text",
-            max: 1200,
+            max: 1200*5,
             rows: 8,
             help: "Identifica los módulos, subconjuntos y componentes del sistema, describiendo su función y relaciones básicas."
         },
@@ -15,7 +15,7 @@ export const form3_1 = {
             key: "spatialLayout",
             label: "Disposición espacial del sistema",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Organiza la disposición espacial de los componentes considerando funcionalidad, ergonomía y accesibilidad."
         },
@@ -23,7 +23,7 @@ export const form3_1 = {
             key: "geometricAnalysis",
             label: "Compatibilidad geométrica y de conexión",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Analiza interferencias, tolerancias y rutas de ensamblaje entre las partes del sistema."
         },
@@ -31,15 +31,15 @@ export const form3_1 = {
             key: "finalDesignConfig",
             label: "Configuración final del producto",
             type: "text",
-            max: 1200,
+            max: 1200*3,
             rows: 8,
             help: "Define la configuración final integrando aspectos funcionales, estéticos y estructurales."
         },
         {
             key: "configDiagrams",
-            label: "Diagramas y esquemas del diseño",
+            label: "Arquitectura y configuración del producto",
             type: "image",
-            help: "Sube diagramas de bloques, bocetos dimensionales, esquemas analíticos o vistas generales del diseño."
+            help: "Sube diagramas que permitan visualizar la arquitectura y configuración del producto."
         }
     ]
 };

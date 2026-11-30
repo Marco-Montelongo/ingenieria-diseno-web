@@ -219,6 +219,8 @@ body {
 }
 
 .content h2 {
+    max-width: 1000px;
+    margin: auto;
     font-size: 1.6rem;
     margin-bottom: 10px;
     padding-left: 12px;
@@ -227,16 +229,18 @@ body {
 }
 
 .content p {
+    max-width: 1000px;
+    margin: auto;
     margin-bottom: 18px;
     color: #374151;
-    max-width: 900px;
 }
 
 /* ==================================================
    FORMULARIOS (CORE)
    ================================================== */
 form {
-    max-width: 950px;
+    max-width: 1000px;
+    margin: auto;
     background: #ffffff;
     padding: 22px 26px;
     border-radius: 12px;
@@ -259,6 +263,7 @@ form {
 .field-label {
     display: block;
     width: 100%;
+    margin-bottom: 36px;
 }
 
 /* Inputs y textareas ocupan todo el ancho */
@@ -295,12 +300,13 @@ form {
 }
 
 .field-textarea {
+    field-sizing: content;
     width: 100%;
-    min-height: 110px;
+    min-height: 80px;
     padding: 12px 14px;
     border-radius: 10px;
     border: 1px solid #cbd5e1;
-    resize: vertical;
+    resize: none;
     font-size: 0.95rem;
     line-height: 1.45;
 }
@@ -382,7 +388,7 @@ form {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 15px;
+    padding-top: 0px;
     padding-bottom: 0px;
 }
 
@@ -400,13 +406,16 @@ form {
     background: #2C75B0;
 }
 
+.pdf-field,
 .image-field {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* centra label, img y botón */
+    width: auto;
+    max-width: 100%;
     gap: 10px;
     margin: 20px 0;
+    display: block;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center; 
 }
 
 .image-label {
@@ -415,19 +424,31 @@ form {
     margin-bottom: 5px;
 }
 
-.preview,
-.preview-placeholder {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    border: 2px solid #ccc;
-    border-radius: 8px;
+.preview-pdf {
+    width: 100%;
+    height: 800px;
+    margin-bottom: 36px;
     background-color: #f0f0f0;
     /* color placeholder si no hay imagen */
     display: block;
 }
 
+.preview,
+.preview-placeholder {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    margin: 0 auto 36px auto;
+    object-fit: cover;
+    background-color: #f0f0f0;
+    /* color placeholder si no hay imagen */
+    display: block;
+    align-items: center;
+}
+
+.pdf-input,
 .image-input {
+    width: 480px;
     padding: 8px 12px;
     border-radius: 6px;
     border: 1px solid #ccc;
@@ -447,11 +468,20 @@ form {
 }
 
 .footer-label {
-    height: 15px;
-    font-size: 9px;
+    height: 18px;
+    font-size: 10px;
     color: #2d3366;
+    align-self: self-start;
+    margin: 5px;
+}
+
+.info-label {
+    height: 18px;
+    font-size: 14px;
+    font-style: italic;
+    color: #ffffff;
     align-self: self-end;
-    padding-right: 5px;
+    margin: 5px;
 }
 
 /* ==================================================

@@ -1,6 +1,51 @@
-import { getFormData } from "../core/projectStore.js";
+import { form1_1 } from "../forms/form1_1.js";
+import { form1_2 } from "../forms/form1_2.js";
+import { form1_3 } from "../forms/form1_3.js";
+import { form1_4 } from "../forms/form1_4.js";
+import { form1_5 } from "../forms/form1_5.js";
+
+import { form2_1 } from "../forms/form2_1.js";
+import { form2_2 } from "../forms/form2_2.js";
+import { form2_3 } from "../forms/form2_3.js";
+import { form2_4 } from "../forms/form2_4.js";
+import { form2_5 } from "../forms/form2_5.js";
+import { form2_6 } from "../forms/form2_6.js";
+
+import { form3_1 } from "../forms/form3_1.js";
+import { form3_2 } from "../forms/form3_2.js";
+import { form3_3 } from "../forms/form3_3.js";
+import { form3_4 } from "../forms/form3_4.js";
+import { form3_5 } from "../forms/form3_5.js";
+import { form3_6 } from "../forms/form3_6.js";
+import { form3_7 } from "../forms/form3_7.js";
+import { form3_8 } from "../forms/form3_8.js";
+
 import { generateGeneralCoverPdf } from "./generateGeneralCoverPdf.js";
 import { BASE_PATH, loadImage } from "./pdfUtils.js";
+
+const FORMS = {
+    "1_1": form1_1,
+    "1_2": form1_2,
+    "1_3": form1_3,
+    "1_4": form1_4,
+    "1_5": form1_5,
+
+    "2_1": form2_1,
+    "2_2": form2_2,
+    "2_3": form2_3,
+    "2_4": form2_4,
+    "2_5": form2_5,
+    "2_6": form2_6,
+
+    "3_1": form3_1,
+    "3_2": form3_2,
+    "3_3": form3_3,
+    "3_4": form3_4,
+    "3_5": form3_5,
+    "3_6": form3_6,
+    "3_7": form3_7,
+    "3_8": form3_8
+};
 
 async function drawInstitutionalHeader(pdf) {
     const PAGE_WIDTH = pdf.internal.pageSize.getWidth();
@@ -52,19 +97,14 @@ async function drawInstitutionalHeader(pdf) {
 }
 
 
-export async function generatePDF(formDef) {
-    const data = getFormData(formDef.id);
-    if (!data) {
-        alert("Guarda primero el formulario");
-        return;
-    }
+export async function generatePDF(pdf, id) {
+    const formData = window.PROJECT_STATE.data.formularios[id];
+    if (!formData)
+        return false;
 
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF("p", "mm", "letter");
-
-    await generateGeneralCoverPdf(pdf);
-
-    pdf.addPage();
+    const formStructure = FORMS[id]
+    
+    pdf.addPage("letter", "portrait");
 
     /* =====================
        CONFIGURACIÓN GENERAL
@@ -74,6 +114,7 @@ export async function generatePDF(formDef) {
     const PAGE_HEIGHT = pdf.internal.pageSize.getHeight();
     const LINE_HEIGHT = 6; // interlineado académico UNAM
     const BOTTOM_MARGIN = PAGE_HEIGHT - MARGIN;
+    const maxWidth = PAGE_WIDTH - MARGIN * 2;
 
     let y = MARGIN + 28;
 
@@ -85,7 +126,7 @@ export async function generatePDF(formDef) {
     ====================== */
     function checkPageBreak(extraHeight = 0) {
         if (y + extraHeight > BOTTOM_MARGIN) {
-            pdf.addPage();
+            pdf.addPage("letter", "portrait");
             y = MARGIN;
         }
     }
@@ -96,7 +137,11 @@ export async function generatePDF(formDef) {
     function writeFlowingText(lines) {
         for (let i = 0; i < lines.length; i++) {
             checkPageBreak(LINE_HEIGHT);
-            pdf.text(lines[i], MARGIN, y);
+            const singleLine = (i == lines.length - 1) ? lines[i]: lines[i] + "\n";
+            if (singleLine.length < 70)
+                pdf.text(singleLine, MARGIN, y);
+            else
+                pdf.text(singleLine, MARGIN, y, {maxWidth: maxWidth, align: "justify"});
             y += LINE_HEIGHT;
         }
         y += LINE_HEIGHT; // espacio posterior
@@ -169,7 +214,7 @@ export async function generatePDF(formDef) {
         pdf.setFontSize(11);
         pdf.setFont(undefined, "bold");
         pdf.text(
-            `Figura ${index}.`,   // Aquí se pone "Figura 1.1" automáticamente
+            `Figura ${id.replace("_",".")}.${index}`,   // Aquí se pone "Figura 1.1" automáticamente
             PAGE_WIDTH_L / 2,
             captionY,
             { align: "center" }
@@ -189,6 +234,7 @@ export async function generatePDF(formDef) {
         );
 
         pdf.setFontSize(12);
+        y = BOTTOM_MARGIN;
     }
 
     await drawInstitutionalHeader(pdf);
@@ -204,23 +250,23 @@ export async function generatePDF(formDef) {
     ====================== */
     y += LINE_HEIGHT;
     pdf.setFontSize(12);
-    pdf.text(formDef.title, PAGE_WIDTH / 2, y, { align: "center" });
+    pdf.text(formStructure.title, PAGE_WIDTH / 2, y, { align: "center" });
     pdf.setFont("times", "normal");
 
     y += LINE_HEIGHT * 1.5;
 
     let imageFieldCounter = 0; // cuenta los campos de tipo imagen en el formulario
 
-    formDef.fields.forEach((field) => {
-        const value = data[field.key] || "";
-
+    formStructure.fields.forEach((field) => {
+        const value = formData[field.key];
+        if(!value) return;
         if (field.type === "image") {
             imageFieldCounter++; // nueva categoría de figura
             const images = Array.isArray(value) ? value : value ? [value] : [];
 
             images.forEach((imgBase64, idx) => {
                 // Numeración: 1.1, 1.2, 2.1, etc.
-                const figureNumber = `${imageFieldCounter}.${idx + 1}`;
+                const figureNumber = `${idx + 1}`;
 
                 addCenteredImageWithLabel(
                     imgBase64,
@@ -228,18 +274,76 @@ export async function generatePDF(formDef) {
                     figureNumber   // aquí sí le pasamos la numeración
                 );
             });
+        } else if (field.type === "pdf") {
+            const pdfs = Array.isArray(value) ? value : value ? [value] : [];
+            
+            if (pdfs.length > 0) {
+                pdf._pendingPDFs ??= [];
+                
+                pdfs.forEach((pdfBase64) => {
+                    pdf._pendingPDFs.push({
+                        afterPage: pdf.getNumberOfPages(),
+                        base64: pdfBase64
+                    });
+                });
+
+                y = BOTTOM_MARGIN + 1;
+            }
         } else {
             writeTitleWithParagraph(
-                `${field.label}:`,
+                `${field.label}`,
                 value,
                 3
             );
         }
     });
-
-    pdf.save(`form_${formDef.id}.pdf`);
 }
 
+export async function insertPDFs(pdf, filename = "documento.pdf") {
+    const pendingPDFs = pdf._pendingPDFs ?? [];
 
+    if (pendingPDFs.length === 0) {
+        pdf.save(filename);
+        return;
+    }
 
+    const { PDFDocument } = window.PDFLib;
 
+    const jspdfBytes = pdf.output("arraybuffer");
+    const finalPDF = await PDFDocument.load(jspdfBytes);
+
+    for (const pendingPDF of [...pendingPDFs].reverse()) {
+        const extraPDF = await PDFDocument.load(pendingPDF.base64);
+        const copiedPages = await finalPDF.copyPages(
+            extraPDF,
+            extraPDF.getPageIndices()
+        );
+
+        copiedPages.forEach((page, idx) => {
+            finalPDF.insertPage(pendingPDF.afterPage + idx, page);
+        });
+    }
+
+    const finalBytes = await finalPDF.save();
+    const blob = new Blob([finalBytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+export async function downloadPDF() {
+    const formsIds = ["1_1", "1_2", "1_3", "1_4", "1_5", "2_1", "2_2", "2_3", "2_4", "2_5", "2_6", "3_1", "3_2", "3_3", "3_4", "3_5", "3_6", "3_7", "3_8"];
+    const {jsPDF} = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "letter");
+
+    if(!await generateGeneralCoverPdf(pdf))
+        return;
+    for(const id of formsIds) {
+        await generatePDF(pdf, id);
+    }
+    await insertPDFs(pdf, `Informe ${window.PROJECT_STATE.jsonName}.pdf`);
+}
